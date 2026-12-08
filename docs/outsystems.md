@@ -4,7 +4,17 @@ This plugin is a standard Cordova plugin; targeting OutSystems 11 (O11) instead 
 
 ## Installation
 
-1. Add `cordova-plugin-lytics` as a Cordova dependency in the O11 mobile app's extensibility configuration.
+1. Add the plugin to the O11 mobile app's (or Forge component's) Extensibility Configurations, pinned to a release tag:
+
+   ```json
+   {
+       "plugin": {
+           "url": "https://github.com/stevendecock/cordova-plugin-lytics.git#1.0.0-beta.1"
+       }
+   }
+   ```
+
+   Always reference a tag rather than a branch so that MABS builds are reproducible.
 2. Select MABS 12.1 (the current supported release; Cordova Android 14.0 and Cordova iOS 7.1 with CocoaPods) or MABS 13.0 (in beta since December 2, 2026; Cordova Android 15.1 and Cordova iOS 8.2 with Swift Package Manager). Both support O11.
 3. The plugin enables Kotlin through the `GradlePluginKotlinEnabled` preference, the same mechanism used by OutSystems-supported Kotlin plugins. MABS 12.1 compiles it with Kotlin 1.9.24; MABS 13 ignores the preference and uses the built-in Kotlin support of Android Gradle Plugin 9.
 4. The Lytics iOS SDK requires iOS 14 or later. MABS 13 apps have a higher minimum iOS version (iOS 16), which takes precedence.

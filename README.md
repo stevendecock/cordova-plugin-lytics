@@ -16,8 +16,10 @@ Cordova iOS 7.1 uses the published `LyticsSDK` 0.0.1 CocoaPods spec. Cordova iOS
 ## Install
 
 ```sh
-cordova plugin add cordova-plugin-lytics
+cordova plugin add https://github.com/stevendecock/cordova-plugin-lytics.git#1.0.0-beta.1
 ```
+
+The plugin is not published to npm; install it from a release tag. See [Releases](https://github.com/stevendecock/cordova-plugin-lytics/releases) for available versions.
 
 The application must use Cordova Android 13+ and Cordova iOS 7.1+ and set its iOS deployment target to 14.0 or later. Android internet and network-state permissions and the JitPack repository are added by the plugin.
 
