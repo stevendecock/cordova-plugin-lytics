@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    id="com.stevendecock.cordova.lytics"
+    version="1.0.0">
+    <name>cordova-plugin-lytics</name>
+    <description>Cordova bridge for the native Lytics mobile SDKs.</description>
+    <license>MIT</license>
+    <keywords>cordova,lytics,contentstack,analytics,cdp</keywords>
+    <author>Steven Decock</author>
+
+    <engines>
+        <engine name="cordova-android" version=">=13.0.0" />
+        <engine name="cordova-ios" version=">=7.1.0" />
+    </engines>
+
+    <js-module src="www/Lytics.js" name="Lytics">
+        <clobbers target="Lytics" />
+    </js-module>
+
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="LyticsPlugin">
+                <param name="android-package" value="com.stevendecock.cordova.lytics.LyticsPlugin" />
+            </feature>
+            <preference name="GradlePluginKotlinEnabled" value="true" />
+            <preference name="GradlePluginKotlinCodeStyle" value="official" />
+        </config-file>
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="android.permission.INTERNET" />
+            <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+        </config-file>
+
+        <framework src="com.github.lytics:android-sdk:0.0.1-alpha.1" />
+        <framework src="org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4" />
+        <framework src="src/android/lytics.gradle" custom="true" type="gradleReference" />
+        <source-file src="src/android/LyticsPlugin.kt" target-dir="app/src/main/kotlin/com/stevendecock/cordova/lytics" />
+    </platform>
+
+    <platform name="ios" package="swift">
+        <podspec>
+            <pods use-frameworks="true">
+                <pod name="LyticsSDK" spec="= 0.0.1" swift-version="5.7" nospm="true" />
+            </pods>
+        </podspec>
+        <config-file target="config.xml" parent="/*">
+            <feature name="LyticsPlugin">
+                <param name="ios-package" value="LyticsPlugin" />
+            </feature>
+        </config-file>
+        <source-file src="src/ios/LyticsPlugin.swift" />
+    </platform>
+</plugin>

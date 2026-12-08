@@ -1,0 +1,34 @@
+{
+  "name": "cordova-plugin-lytics",
+  "version": "1.0.0",
+  "description": "Cordova bridge for the native Lytics mobile SDKs.",
+  "cordova": {
+    "id": "com.stevendecock.cordova.lytics",
+    "platforms": [
+      "android",
+      "ios"
+    ]
+  },
+  "keywords": [
+    "cordova",
+    "lytics",
+    "contentstack",
+    "analytics",
+    "cdp"
+  ],
+  "author": "Steven Decock",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stevendecock/cordova-plugin-lytics.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stevendecock/cordova-plugin-lytics/issues"
+  },
+  "homepage": "https://github.com/stevendecock/cordova-plugin-lytics#readme",
+  "engines": {
+    "cordova": ">=12.0.0",
+    "cordova-android": ">=13.0.0",
+    "cordova-ios": ">=7.1.0"
+  }
+}
